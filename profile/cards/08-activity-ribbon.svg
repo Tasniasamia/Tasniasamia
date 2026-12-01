@@ -1,18 +1,1 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="100%" viewBox="0 0 1000 205" role="img"><title>08-activity-ribbon.svg</title><defs>
-<linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#0b1020"/><stop offset="1" stop-color="#151d35"/></linearGradient>
-<linearGradient id="accent"><stop stop-color="#22d3ee"/><stop offset=".52" stop-color="#818cf8"/><stop offset="1" stop-color="#e879f9"/></linearGradient>
-<radialGradient id="glow"><stop stop-color="#6366f1" stop-opacity=".28"/><stop offset="1" stop-color="#6366f1" stop-opacity="0"/></radialGradient>
-<pattern id="grid" width="32" height="32" patternUnits="userSpaceOnUse"><path d="M32 0H0V32" fill="none" stroke="#8b9bbd" stroke-opacity=".08"/></pattern>
-<style>
-.title{font:700 27px 'Segoe UI',sans-serif;fill:#f1f5f9}.body{font:500 16px 'Segoe UI',sans-serif;fill:#dbeafe}.muted{font:400 13px 'Segoe UI',sans-serif;fill:#94a3b8}.eyebrow{font:700 11px 'Segoe UI',sans-serif;letter-spacing:2px;fill:#67e8f9}.number{font:750 31px 'Segoe UI',sans-serif;fill:#e0f2fe}.pill{font:600 13px 'Segoe UI',sans-serif;fill:#e2e8f0}.mono{font:500 13px ui-monospace,monospace;fill:#a5f3fc}
-@media(prefers-reduced-motion:reduce){.motion{animation:none!important}}
-</style></defs>
-<rect x="1" y="1" width="998" height="203" rx="24" fill="url(#bg)" stroke="#334155"/>
-<rect x="1" y="1" width="998" height="203" rx="24" fill="url(#grid)"/>
-<circle cx="900" cy="10" r="230" fill="url(#glow)"/>
-<rect x="2" y="2" width="996" height="3" rx="2" fill="url(#accent)"/>
-
-<text x="38" y="44" class="eyebrow" font-size="16">07  /  RECENT MOVEMENT</text><text x="38" y="82" class="title" font-size="16">What I've been up to</text>
-<path d="M60 111V175" stroke="#475569" stroke-width="2"/>
-<circle cx="60" cy="116" r="5" fill="#22d3ee"/><text x="82" y="121" class="body" font-size="16">Building and improving web applications</text><circle cx="60" cy="145" r="5" fill="#22d3ee"/><text x="82" y="150" class="body" font-size="16">Exploring backend architecture with Go</text><circle cx="60" cy="174" r="5" fill="#22d3ee"/><text x="82" y="179" class="body" font-size="16">Learning system design and cloud fundamentals</text>
-</svg>
+<svg xmlns="http://www.w3.org/2000/svg" width="100%" viewBox="0 0 1000 215" role="img"><title>What I've been up to</title><defs><linearGradient id="bg"><stop stop-color="#0b1020"/><stop offset="1" stop-color="#18223b"/></linearGradient><linearGradient id="a"><stop stop-color="#22d3ee"/><stop offset="1" stop-color="#c084fc"/></linearGradient><pattern id="g" width="30" height="30" patternUnits="userSpaceOnUse"><path d="M30 0H0V30" fill="none" stroke="#64748b" stroke-opacity=".12"/></pattern><style>.t{font:700 27px 'Segoe UI';fill:#f1f5f9}.b{font:500 16px 'Segoe UI';fill:#dbeafe}.m{font:400 13px 'Segoe UI';fill:#94a3b8}.e{font:700 11px 'Segoe UI';letter-spacing:2px;fill:#67e8f9}</style></defs><rect x="1" y="1" width="998" height="213" rx="23" fill="url(#bg)" stroke="#334155"/><rect x="1" y="1" width="998" height="213" rx="23" fill="url(#g)"/><rect x="2" y="2" width="996" height="3" rx="2" fill="url(#a)"/><text x="38" y="44" class="e">07 / RECENT MOVEMENT</text><text x="38" y="84" class="t">What I've been up to</text><path d="M60 111V184" stroke="#475569" stroke-width="2"/><g fill="#22d3ee"><circle cx="60" cy="116" r="5"/><circle cx="60" cy="145" r="5"/><circle cx="60" cy="174" r="5"/></g><text x="82" y="121" class="b">Building and improving web applications</text><text x="82" y="150" class="b">Exploring backend architecture with Go</text><text x="82" y="179" class="b">Learning system design and cloud fundamentals</text></svg>
