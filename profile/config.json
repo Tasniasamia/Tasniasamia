@@ -1,0 +1,60 @@
+{
+  "username": "Tasniasamia",
+  "display_name": "Tasnia Sharin",
+  "location": "Khulna, Bangladesh",
+  "headline": "Full-Stack Developer | CSE Student",
+  "about": "I enjoy building practical web applications and understanding how reliable backend systems work. Currently growing my skills in Go, system design, and cloud fundamentals.",
+  "focus": [
+    "Go backend development",
+    "System design",
+    "AWS fundamentals",
+    "Building practical SaaS products"
+  ],
+  "skills": {
+    "Frontend": [
+      "HTML",
+      "CSS",
+      "JavaScript",
+      "TypeScript",
+      "React",
+      "Next.js"
+    ],
+    "Backend": [
+      "Node.js",
+      "Express.js",
+      "Go"
+    ],
+    "Databases": [
+      "MongoDB",
+      "MySQL",
+      "PostgreSQL"
+    ],
+    "Tools & Infrastructure": [
+      "Git",
+      "GitHub",
+      "Docker",
+      "Nginx"
+    ]
+  },
+  "featured_repositories": [
+    {
+      "name": "Baper Bank",
+      "repo": "Baper_Bank_Normal_Js",
+      "description": "A JavaScript banking practice project."
+    }
+  ],
+  "social": [
+    {
+      "label": "GitHub",
+      "url": "https://github.com/Tasniasamia"
+    },
+    {
+      "label": "LinkedIn",
+      "url": "https://www.linkedin.com/in/tasnia-sharin-413089246"
+    }
+  ],
+  "competitive_programming": {
+    "enabled": false,
+    "note": "Add verified competitive-programming handles and scores before enabling this section."
+  }
+}
