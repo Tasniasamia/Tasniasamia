@@ -1,1 +1,20 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="100%" viewBox="0 0 960 160" role="img"><title>Milestones</title><defs><linearGradient id="g"><stop stop-color="#67e8f9"/><stop offset="1" stop-color="#a78bfa"/></linearGradient><pattern id="p" width="28" height="28" patternUnits="userSpaceOnUse"><path d="M28 0H0V28" fill="none" stroke="#26334c"/></pattern><style>.t{font:700 25px 'Segoe UI',sans-serif;fill:#e6edf3}.b{font:500 16px 'Segoe UI',sans-serif;fill:#e6edf3}.m{font:400 13px 'Segoe UI',sans-serif;fill:#9aa9bd}.s{font:600 12px 'Segoe UI',sans-serif;fill:#9aa9bd;letter-spacing:1px}.n{font:700 28px 'Segoe UI',sans-serif;fill:#67e8f9}@media(prefers-reduced-motion:reduce){.anim{animation:none!important}}</style></defs><rect x="1" y="1" width="958" height="158" rx="22" fill="#0b1020" stroke="#26334c"/><rect x="1" y="1" width="958" height="158" rx="22" fill="url(#p)" opacity=".35"/><text x="34" y="42" class="t">Milestones, backed by GitHub data</text><text x="38" y="88" class="n">—</text><text x="38" y="116" class="s">PUBLIC REPOSITORIES</text><text x="343" y="88" class="n">—</text><text x="343" y="116" class="s">FOLLOWERS</text><text x="648" y="88" class="n">—</text><text x="648" y="116" class="s">CONTRIBUTIONS</text></svg>
+<svg xmlns="http://www.w3.org/2000/svg" width="100%" viewBox="0 0 1000 205" role="img"><title>09-achievements.svg</title><defs>
+<linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#0b1020"/><stop offset="1" stop-color="#151d35"/></linearGradient>
+<linearGradient id="accent"><stop stop-color="#22d3ee"/><stop offset=".52" stop-color="#818cf8"/><stop offset="1" stop-color="#e879f9"/></linearGradient>
+<radialGradient id="glow"><stop stop-color="#6366f1" stop-opacity=".28"/><stop offset="1" stop-color="#6366f1" stop-opacity="0"/></radialGradient>
+<pattern id="grid" width="32" height="32" patternUnits="userSpaceOnUse"><path d="M32 0H0V32" fill="none" stroke="#8b9bbd" stroke-opacity=".08"/></pattern>
+<style>
+.title{font:700 27px 'Segoe UI',sans-serif;fill:#f1f5f9}.body{font:500 16px 'Segoe UI',sans-serif;fill:#dbeafe}.muted{font:400 13px 'Segoe UI',sans-serif;fill:#94a3b8}.eyebrow{font:700 11px 'Segoe UI',sans-serif;letter-spacing:2px;fill:#67e8f9}.number{font:750 31px 'Segoe UI',sans-serif;fill:#e0f2fe}.pill{font:600 13px 'Segoe UI',sans-serif;fill:#e2e8f0}.mono{font:500 13px ui-monospace,monospace;fill:#a5f3fc}
+@media(prefers-reduced-motion:reduce){.motion{animation:none!important}}
+</style></defs>
+<rect x="1" y="1" width="998" height="203" rx="24" fill="url(#bg)" stroke="#334155"/>
+<rect x="1" y="1" width="998" height="203" rx="24" fill="url(#grid)"/>
+<circle cx="900" cy="10" r="230" fill="url(#glow)"/>
+<rect x="2" y="2" width="996" height="3" rx="2" fill="url(#accent)"/>
+
+<text x="38" y="44" class="eyebrow" font-size="16">08  /  MILESTONES</text><text x="38" y="82" class="title" font-size="16">Progress worth tracking</text>
+<text x="42" y="126" class="number" font-size="16">01</text><text x="95" y="123" class="body" font-size="16">Build projects that solve real problems</text>
+<text x="42" y="166" class="number" font-size="16">02</text><text x="95" y="163" class="body" font-size="16">Understand systems beyond the UI</text>
+<text x="560" y="126" class="number" font-size="16">03</text><text x="613" y="123" class="body" font-size="16">Keep learning in public</text>
+<text x="560" y="166" class="number" font-size="16">04</text><text x="613" y="163" class="body" font-size="16">Ship, review, improve, repeat</text>
+</svg>
