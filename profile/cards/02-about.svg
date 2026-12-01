@@ -1,1 +1,20 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="100%" viewBox="0 0 960 210" role="img"><title>About me</title><defs><linearGradient id="g"><stop stop-color="#67e8f9"/><stop offset="1" stop-color="#a78bfa"/></linearGradient><pattern id="p" width="28" height="28" patternUnits="userSpaceOnUse"><path d="M28 0H0V28" fill="none" stroke="#26334c"/></pattern><style>.t{font:700 25px 'Segoe UI',sans-serif;fill:#e6edf3}.b{font:500 16px 'Segoe UI',sans-serif;fill:#e6edf3}.m{font:400 13px 'Segoe UI',sans-serif;fill:#9aa9bd}.s{font:600 12px 'Segoe UI',sans-serif;fill:#9aa9bd;letter-spacing:1px}.n{font:700 28px 'Segoe UI',sans-serif;fill:#67e8f9}@media(prefers-reduced-motion:reduce){.anim{animation:none!important}}</style></defs><rect x="1" y="1" width="958" height="208" rx="22" fill="#0b1020" stroke="#26334c"/><rect x="1" y="1" width="958" height="208" rx="22" fill="url(#p)" opacity=".35"/><text x="34" y="43" class="t">A little about me</text><text x="34" y="82" class="b">I enjoy building practical web applications and understanding reliable backend systems.</text><text x="34" y="110" class="b">Currently growing my skills in Go, system design, and cloud fundamentals.</text><text x="34" y="157" class="s">CURRENT FOCUS</text><text x="34" y="183" class="m">Go backend  ·  System design  ·  AWS fundamentals  ·  SaaS products</text></svg>
+<svg xmlns="http://www.w3.org/2000/svg" width="100%" viewBox="0 0 1000 220" role="img"><title>02-about.svg</title><defs>
+<linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#0b1020"/><stop offset="1" stop-color="#151d35"/></linearGradient>
+<linearGradient id="accent"><stop stop-color="#22d3ee"/><stop offset=".52" stop-color="#818cf8"/><stop offset="1" stop-color="#e879f9"/></linearGradient>
+<radialGradient id="glow"><stop stop-color="#6366f1" stop-opacity=".28"/><stop offset="1" stop-color="#6366f1" stop-opacity="0"/></radialGradient>
+<pattern id="grid" width="32" height="32" patternUnits="userSpaceOnUse"><path d="M32 0H0V32" fill="none" stroke="#8b9bbd" stroke-opacity=".08"/></pattern>
+<style>
+.title{font:700 27px 'Segoe UI',sans-serif;fill:#f1f5f9}.body{font:500 16px 'Segoe UI',sans-serif;fill:#dbeafe}.muted{font:400 13px 'Segoe UI',sans-serif;fill:#94a3b8}.eyebrow{font:700 11px 'Segoe UI',sans-serif;letter-spacing:2px;fill:#67e8f9}.number{font:750 31px 'Segoe UI',sans-serif;fill:#e0f2fe}.pill{font:600 13px 'Segoe UI',sans-serif;fill:#e2e8f0}.mono{font:500 13px ui-monospace,monospace;fill:#a5f3fc}
+@media(prefers-reduced-motion:reduce){.motion{animation:none!important}}
+</style></defs>
+<rect x="1" y="1" width="998" height="218" rx="24" fill="url(#bg)" stroke="#334155"/>
+<rect x="1" y="1" width="998" height="218" rx="24" fill="url(#grid)"/>
+<circle cx="900" cy="10" r="230" fill="url(#glow)"/>
+<rect x="2" y="2" width="996" height="3" rx="2" fill="url(#accent)"/>
+
+<text x="38" y="44" class="eyebrow" font-size="16">01  /  THE PERSON BEHIND THE CODE</text><text x="38" y="82" class="title" font-size="16">A little about me</text>
+<rect x="38" y="101" width="670" height="58" rx="16" fill="#17243d" stroke="#334155"/>
+<text x="58" y="126" class="body" font-size="16">I enjoy turning ideas into practical web applications.</text><text x="58" y="148" class="muted" font-size="16">I care about clean APIs, data flow, and reliable systems.</text>
+<rect x="270" y="171" width="680" height="1" fill="#334155"/>
+<text x="38" y="195" class="eyebrow" font-size="16">CURRENT CHAPTER</text><text x="270" y="195" class="body" font-size="16">Go backend  ·  System design  ·  AWS fundamentals  ·  SaaS</text>
+</svg>
