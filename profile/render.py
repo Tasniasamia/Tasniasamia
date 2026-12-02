@@ -44,7 +44,7 @@ SKILL_COLORS = {
     "Express": "#cbd5e1", "Go": "#22d3ee", "Prisma": "#a78bfa", "Socket.IO": "#e2e8f0",
     "PostgreSQL": "#60a5fa", "MongoDB": "#4ade80", "MySQL": "#38bdf8", "Redis": "#f87171",
     "Docker": "#38bdf8", "Docker Compose": "#38bdf8", "Nginx": "#4ade80", "Vercel": "#e2e8f0",
-    "Git": "#fb923c", "GitHub": "#e2e8f0", "Postman": "#fb923c", "Puppeteer": "#4ade80",
+    "Render": "#c084fc", "C++": "#f472b6", "Git": "#fb923c", "GitHub": "#e2e8f0", "Postman": "#fb923c", "Puppeteer": "#4ade80",
 }
 FALLBACK_COLORS = [CYAN, VIOLET, BLUE, PURPLE, "#2dd4bf"]
 LANG_COLORS = ["#22d3ee", "#8b5cf6", "#3b82f6", "#c084fc", "#2dd4bf", "#f472b6", "#fbbf24"]
@@ -134,7 +134,9 @@ def frame(title: str, desc: str, h: int, body: str, css: str = "", w: int = W, o
     return f"""<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {w} {h}" width="{w}" height="{h}" role="img" aria-labelledby="t d"><title id="t">{esc(title)}</title><desc id="d">{esc(desc)}</desc>
 <defs>
 <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#060a16"/><stop offset=".55" stop-color="#0b1330"/><stop offset="1" stop-color="#0a0f26"/></linearGradient>
-<linearGradient id="ac" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="{CYAN}"/><stop offset=".5" stop-color="{VIOLET}"/><stop offset="1" stop-color="{PURPLE}"/></linearGradient>
+<linearGradient id="ac" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="{CYAN}"/><stop offset=".38" stop-color="{BLUE}"/><stop offset=".7" stop-color="{VIOLET}"/><stop offset="1" stop-color="#f472b6"/></linearGradient>
+<linearGradient id="pg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".11"/><stop offset="1" stop-color="#fff" stop-opacity=".02"/></linearGradient>
+<filter id="ds" x="-10%" y="-10%" width="120%" height="135%"><feDropShadow dx="0" dy="7" stdDeviation="7" flood-color="#000" flood-opacity=".55"/></filter>
 <linearGradient id="edge" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="{CYAN}" stop-opacity=".55"/><stop offset=".5" stop-color="#334155" stop-opacity=".5"/><stop offset="1" stop-color="{VIOLET}" stop-opacity=".6"/></linearGradient>
 <linearGradient id="sheen" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".5" stop-color="#fff" stop-opacity=".07"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
 <pattern id="gr" width="28" height="28" patternUnits="userSpaceOnUse"><path d="M28 0H0V28" fill="none" stroke="#64748b" stroke-opacity=".16"/></pattern>
@@ -163,7 +165,27 @@ def head(num: str, label: str, title: str, y0: int = 46) -> str:
 
 
 def panel(x, y, w, h, r=16, fill=".045", stroke="#94a3b8", so=".2") -> str:
-    return f'<rect x="{x}" y="{y}" width="{w}" height="{h}" rx="{r}" fill="#fff" fill-opacity="{fill}" stroke="{stroke}" stroke-opacity="{so}"/>'
+    """Glass panel with depth: gradient face, drop shadow, top highlight."""
+    return (f'<g filter="url(#ds)"><rect x="{x}" y="{y}" width="{w}" height="{h}" rx="{r}" fill="url(#pg)" stroke="{stroke}" stroke-opacity="{so}"/></g>'
+            f'<path d="M{x+r} {y+1.2}H{x+w-r}" stroke="#fff" stroke-opacity=".38" stroke-width="1.4" stroke-linecap="round"/>'
+            f'<rect x="{x+1}" y="{y+h-3}" width="{w-2}" height="2" rx="1" fill="#000" fill-opacity=".25"/>')
+
+
+def cube(cx, cy, s, top, left, right, delay=0) -> str:
+    k = s * 0.866
+    pts = lambda *p: " ".join(f"{a:.1f},{b:.1f}" for a, b in p)
+    return (f'<g class="bob" style="animation-delay:{delay}s"><g filter="url(#ds)">'
+            f'<polygon points="{pts((cx,cy-s),(cx+k,cy-s/2),(cx,cy),(cx-k,cy-s/2))}" fill="{top}"/>'
+            f'<polygon points="{pts((cx-k,cy-s/2),(cx,cy),(cx,cy+s),(cx-k,cy+s/2))}" fill="{left}"/>'
+            f'<polygon points="{pts((cx+k,cy-s/2),(cx,cy),(cx,cy+s),(cx+k,cy+s/2))}" fill="{right}"/>'
+            f'<polyline points="{pts((cx-k,cy-s/2),(cx,cy-s),(cx+k,cy-s/2))}" fill="none" stroke="#fff" stroke-opacity=".5" stroke-width="1"/></g></g>')
+
+
+CUBES = {"cyan": ("#67e8f9", "#0e9fc0", "#0b6f93"), "violet": ("#c4b5fd", "#7c4ddb", "#4c2a9c"), "pink": ("#f9a8d4", "#d9468f", "#97266a"), "blue": ("#93c5fd", "#3b7ae0", "#2751a8")}
+
+
+def cubes(*items) -> str:
+    return "".join(cube(x, y, sz, *CUBES[c], delay=d) for x, y, sz, c, d in items)
 
 
 def timeline(points: list[tuple[float, float]], total: float) -> tuple[str, str]:
@@ -384,9 +406,7 @@ def card_hero(cfg: dict, data: dict) -> tuple[str, str]:
                 + f'<circle cx="{tx+22}" cy="{ty+17}" r="5.5" fill="#f87171"/><circle cx="{tx+42}" cy="{ty+17}" r="5.5" fill="#fbbf24"/><circle cx="{tx+62}" cy="{ty+17}" r="5.5" fill="#4ade80"/>'
                 + f'<text x="{tx+tw_/2}" y="{ty+22}" text-anchor="middle" class="m">~/{esc(cfg["username"].lower())} — zsh</text>'
                 + f"<defs>{clips}</defs><g class=\"anim\">{anim}</g><g class=\"static\">{static}</g>{cursor}")
-    floaters = "".join(
-        f'<text class="bob" x="{x}" y="{y}" font-family="{MONO}" font-size="{s}" fill="{c}" opacity=".32" style="animation-delay:{d}s">{esc(g)}</text>'
-        for x, y, s, c, g, d in [(780, 120, 28, CYAN, "{ }", 0), (806, 196, 22, PURPLE, "</>", -2), (636, 232, 18, BLUE, "::", -4), (730, 250, 20, VIOLET, "=>", -1)])
+    floaters = cubes((792, 120, 24, "cyan", 0), (706, 262, 15, "pink", -2), (812, 210, 17, "violet", -4), (650, 70, 12, "blue", -1))
     rings = (f'<g transform="translate(722 170)" opacity=".5"><circle r="62" fill="none" stroke="url(#ac)" stroke-width="1.2" stroke-dasharray="3 9" style="animation:spin 40s linear infinite"/>'
              f'<circle r="38" fill="none" stroke="{CYAN}" stroke-opacity=".5" stroke-dasharray="1 7" style="animation:spin 26s linear infinite reverse"/></g>')
     status = cfg.get("status", "")
@@ -397,7 +417,8 @@ def card_hero(cfg: dict, data: dict) -> tuple[str, str]:
         + '<circle cx="56" cy="46" r="4" fill="#4ade80"/><circle class="pulse" cx="56" cy="46" r="4" fill="#4ade80"/>'
         + T(70, 51, status, "m", 'fill="#bbf7d0" style="fill:#bbf7d0"')
         + T(38, 112, "HI, I'M", "eb")
-        + f'<text x="34" y="180" font-family="{UI}" font-weight="800" font-size="68" letter-spacing="-1.5" fill="url(#ac)">{esc(cfg["display_name"])}</text>'
+        + "".join(f'<text x="{34+i*.7:.1f}" y="{180+i*1.1:.1f}" font-family="{UI}" font-weight="800" font-size="68" letter-spacing="-1.5" fill="{c}">{esc(cfg["display_name"])}</text>' for i, c in zip(range(8, 0, -1), ["#150f3d", "#1a1248", "#201656", "#271a66", "#2e2077", "#352687", "#3d2c98", "#4632a8"]))
+        + f'<text x="34" y="180" font-family="{UI}" font-weight="800" font-size="68" letter-spacing="-1.5" fill="url(#ac)" stroke="#fff" stroke-opacity=".35" stroke-width=".8">{esc(cfg["display_name"])}</text>'
         + T(38, 218, cfg["headline"], "h", 'style="font-size:22px;font-weight:600;fill:#e2e8f0"')
         + T(38, 248, cfg["tagline"], "p")
         + f'<g transform="translate(662 28)"><path d="M0 8a6 6 0 1 1 12 0c0 4.5-6 10-6 10S0 12.5 0 8z" fill="none" stroke="{CYAN}" stroke-width="1.6" transform="translate(0 3)"/><circle cx="6" cy="11" r="2" fill="{CYAN}"/></g>'
@@ -434,6 +455,7 @@ def card_about(cfg: dict, data: dict) -> tuple[str, str]:
     side = (f'<g transform="translate(700 140)" opacity=".9"><circle r="86" fill="none" stroke="url(#ac)" stroke-opacity=".5" stroke-dasharray="2 10" style="animation:spin 50s linear infinite"/>'
             f'<circle r="54" fill="#fff" fill-opacity=".04" stroke="{CYAN}" stroke-opacity=".4"/>'
             f'<text y="9" text-anchor="middle" font-family="{MONO}" font-size="26" font-weight="700" fill="url(#ac)">&lt;/&gt;</text></g>')
+    side += cubes((596, 206, 18, "violet", -1), (800, 214, 22, "cyan", -3), (748, 70, 13, "pink", -2))
     body = head("01", "ABOUT", "Building things that work, and knowing why") + paras + side + cells
     return "02-about.svg", frame("About me", cfg["about"], h, body)
 
@@ -446,7 +468,7 @@ def chips(items: list[str], x0: float, y0: float, maxx: float, delay0: float = 0
             x, y = x0, y + 40
         c = SKILL_COLORS.get(name, FALLBACK_COLORS[i % len(FALLBACK_COLORS)])
         svg += (f'<g class="rise" style="animation-delay:{delay0 + i*0.05:.2f}s">'
-                f'<rect x="{x:.0f}" y="{y}" width="{w:.0f}" height="30" rx="15" fill="#fff" fill-opacity=".05" stroke="{c}" stroke-opacity=".4"/>'
+                f'<rect x="{x:.0f}" y="{y}" width="{w:.0f}" height="30" rx="15" fill="url(#pg)" stroke="{c}" stroke-opacity=".5"/><rect x="{x+3:.0f}" y="{y+2}" width="{w-6:.0f}" height="12" rx="6" fill="#fff" fill-opacity=".07"/><rect x="{x+8:.0f}" y="{y+28}" width="{w-16:.0f}" height="2" rx="1" fill="{c}" fill-opacity=".55"/>'
                 f'<circle cx="{x+16:.0f}" cy="{y+15}" r="4" fill="{c}"/>'
                 f'<text x="{x+28:.0f}" y="{y+20}" class="k">{esc(name)}</text></g>')
         x += w + 10
@@ -542,6 +564,7 @@ def card_contrib(cfg: dict, data: dict) -> tuple[str, str]:
     cal = data.get("calendar")
     h = 372
     body = head("04", "CONTRIBUTION MAP", "A year of blocks, one per day")
+    body += '<defs><rect id="sh" width="12" height="12" rx="3" y="1.5" fill="#000" fill-opacity=".45"/><g id="bv"><rect x="1" y="1" width="10" height="4" rx="2" fill="#fff" fill-opacity=".34"/><rect y="9" width="12" height="3" rx="1.5" fill="#000" fill-opacity=".22"/></g></defs>'
     x0, y0, pitch, size = 36, 148, 15, 12
     days = (cal or {}).get("days") or []
     cells, months, glow = "", "", ""
@@ -564,7 +587,8 @@ def card_contrib(cfg: dict, data: dict) -> tuple[str, str]:
             else:
                 delay = col * 0.055 + (6 - row) * 0.045
                 halo = (f'<rect class="glow" x="{x-1}" y="{y-1}" width="{size+2}" height="{size+2}" rx="4" fill="{LEVELS[4]}" filter="url(#sm)" style="animation-delay:{(col%7)*.4:.1f}s"/>' if lv == 4 else "")
-                cells += f'<g class="blk" style="animation-delay:{delay:.2f}s">{halo}<rect x="{x}" y="{y}" width="{size}" height="{size}" rx="3" fill="{LEVELS[lv]}">{tip}</rect></g>'
+                cells += (f'<g class="blk" style="animation-delay:{delay:.2f}s">{halo}<use href="#sh" x="{x}" y="{y}"/>'
+                          f'<rect x="{x}" y="{y}" width="{size}" height="{size}" rx="3" fill="{LEVELS[lv]}">{tip}</rect><use href="#bv" x="{x}" y="{y}"/></g>')
         active = sum(1 for _, n in days if n)
         cur, longest = streaks(days)
         best = max(days, key=lambda d: d[1])
@@ -656,7 +680,7 @@ def project_cards(cfg: dict, data: dict) -> list[tuple[str, str, dict]]:
             if cx + cwid > w - pad:
                 cx, cy = pad, cy + 32
             c = SKILL_COLORS.get(t, FALLBACK_COLORS[j % 5])
-            body += (f'<rect x="{cx:.0f}" y="{cy}" width="{cwid:.0f}" height="24" rx="12" fill="#fff" fill-opacity=".05" stroke="{c}" stroke-opacity=".4"/>'
+            body += (f'<rect x="{cx:.0f}" y="{cy}" width="{cwid:.0f}" height="24" rx="12" fill="url(#pg)" stroke="{c}" stroke-opacity=".5"/><rect x="{cx+3:.0f}" y="{cy+2}" width="{cwid-6:.0f}" height="9" rx="4.5" fill="#fff" fill-opacity=".07"/><rect x="{cx+7:.0f}" y="{cy+22}" width="{cwid-14:.0f}" height="2" rx="1" fill="{c}" fill-opacity=".55"/>'
                      f'<circle cx="{cx+12:.0f}" cy="{cy+12}" r="3.5" fill="{c}"/><text x="{cx+22:.0f}" y="{cy+17}" font-family="{UI}" font-size="13" font-weight="600" fill="#e2e8f0">{esc(t)}</text>')
             cx += cwid + 8
         y = cy + 24 + 24
@@ -731,6 +755,7 @@ def card_connect(cfg: dict, data: dict) -> tuple[str, str]:
     body = (T(36, 50, "08 / CONNECT", "eb")
             + f'<text x="34" y="104" font-family="{UI}" font-weight="800" font-size="40" fill="url(#ac)">Let\'s build something useful.</text>'
             + T(36, 140, "Happy to talk about web development, backend systems and Go.", "p"))
+    body += cubes((780, 70, 22, "cyan", 0), (822, 124, 16, "pink", -2), (726, 130, 13, "violet", -1))
     return "08-connect.svg", frame("Connect with me", "Links to GitHub, LinkedIn and other professional profiles.", 176, body)
 
 

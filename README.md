@@ -11,7 +11,7 @@
 
 <img src="profile/cards/divider.svg" width="100%" alt="" role="presentation" />
 
-<img src="profile/cards/03-stack.svg" width="100%" alt="Technology stack. Frontend: HTML, CSS, JavaScript, TypeScript, React, Next.js, Tailwind CSS. Backend: Node.js, Express, Go, Prisma, Socket.IO. Databases: PostgreSQL, MongoDB, MySQL, Redis. DevOps &amp; Infrastructure: Docker, Docker Compose, Nginx, Vercel. Tools: Git, GitHub, Postman, Puppeteer." />
+<img src="profile/cards/03-stack.svg" width="100%" alt="Technology stack. Frontend: HTML, CSS, JavaScript, TypeScript, React, Next.js, Tailwind CSS. Backend: Node.js, Express, Go, Prisma, Socket.IO. Databases: PostgreSQL, MongoDB, MySQL, Redis. DevOps &amp; Infrastructure: Docker, Docker Compose, Nginx, Render, Vercel. Tools: C++, Git, GitHub, Postman, Puppeteer." />
 
 <img src="profile/cards/divider.svg" width="100%" alt="" role="presentation" />
 
