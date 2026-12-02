@@ -280,7 +280,7 @@ def simplify_events(raw: list[dict]) -> list[dict]:
             commits = p.get("commits") or []
             n = p.get("size") or len(commits) or 1
             msg = commits[-1]["message"].splitlines()[0] if commits else ""
-            item = {"kind": "push", "title": f"Pushed {n} commit{'s' if n != 1 else ''}", "detail": msg, "n": n}
+            item = {"kind": "push", "title": f"Pushed {n} commit{'s' if n != 1 else ''}", "detail": msg or ("to " + p.get("ref", "").replace("refs/heads/", "")), "n": n}
         elif t == "CreateEvent":
             rt = p.get("ref_type", "repository")
             item = {"kind": "create", "title": "Created repository" if rt == "repository" else f"Created {rt}", "detail": p.get("ref") or ""}
@@ -510,9 +510,9 @@ def card_stats(cfg: dict, data: dict) -> tuple[str, str]:
     body += T(58, 258, "MOST-USED LANGUAGES", "eb")
     if langs:
         total = sum(b for _, b in langs)
-        top = langs[:6]
+        top = [kv for kv in langs[:6] if kv[1] / total >= 0.015]
         other = total - sum(b for _, b in top)
-        segs = top + ([("Other", other)] if other > 0 and len(langs) > 6 else [])
+        segs = top + ([("Other", other)] if other > 0 else [])
         x, bar = 58, ""
         for i, (name, b) in enumerate(segs):
             wseg = 744 * b / total
@@ -619,8 +619,22 @@ ICON = {  # kind -> color
 }
 
 
+def merge_events(events: list[dict]) -> list[dict]:
+    """Merge same-day pushes to one repo, newest first, max 6."""
+    merged: dict[tuple, dict] = {}
+    for e in events:
+        key = (e["kind"], e["repo"], e.get("date")) if e["kind"] == "push" else id(e)
+        if key in merged:
+            m = merged[key]
+            m["n"] = m.get("n", 1) + e.get("n", 1)
+            m["title"] = f"Pushed {m['n']} commits"
+        else:
+            merged[key] = dict(e)
+    return sorted(merged.values(), key=lambda e: e.get("date", ""), reverse=True)[:6]
+
+
 def card_activity(cfg: dict, data: dict) -> tuple[str, str]:
-    events = data.get("events") or []
+    events = merge_events(data.get("events") or [])
     body = head("05", "RECENT ACTIVITY", "What I have been shipping lately")
     y0, rowh = 120, 58
     if events:
