@@ -15,13 +15,13 @@
 
 <img src="profile/cards/divider.svg" width="100%" alt="" role="presentation" />
 
-<img src="profile/cards/04-stats.svg" width="100%" alt="GitHub statistics for Tasniasamia." />
+<img src="profile/cards/04-stats.svg" width="100%" alt="GitHub statistics for Tasniasamia: 255 public repositories, 1 stars, 3 followers, 710 contributions in the last year." />
 
 <img src="profile/cards/05-contributions.svg" width="100%" alt="Contribution calendar for the last year; each block is one day, brighter means more contributions." />
 
 <img src="profile/cards/divider.svg" width="100%" alt="" role="presentation" />
 
-<img src="profile/cards/06-activity.svg" width="100%" alt="Recent public activity: updates daily." />
+<img src="profile/cards/06-activity.svg" width="100%" alt="Recent public activity: Pushed 14 commits in Tasniasamia/Tasniasamia; Pushed 4 commits in Tasniasamia/ticket-booking-fullstack; Pushed 3 commits in Tasniasamia/ticket-booking-fullstack; Pushed 2 commits in Tasniasamia/ticket-booking-fullstack; Pushed 3 commits in Tasniasamia/ticket-booking-fullstack; Pushed 2 commits in Tasniasamia/ticket-booking-fullstack" />
 
 <img src="profile/cards/divider.svg" width="100%" alt="" role="presentation" />
 
