@@ -2,59 +2,83 @@
   "username": "Tasniasamia",
   "display_name": "Tasnia Sharin",
   "location": "Khulna, Bangladesh",
-  "headline": "Full-Stack Developer | CSE Student",
-  "about": "I enjoy building practical web applications and understanding how reliable backend systems work. Currently growing my skills in Go, system design, and cloud fundamentals.",
-  "focus": [
-    "Go backend development",
-    "System design",
-    "AWS fundamentals",
-    "Building practical SaaS products"
+  "headline": "Full-Stack Developer · CSE Student",
+  "tagline": "I build practical web apps and dig into the systems behind them.",
+  "status": "Learning Go & system design",
+
+  "about": "I enjoy building practical web applications and understanding how reliable backend systems work. My day-to-day stack is TypeScript, React and Node with PostgreSQL, and I am growing into Go, system design and cloud fundamentals.",
+  "about_tiles": [
+    { "label": "What I build", "text": "Full-stack web apps, REST APIs and real-time features." },
+    { "label": "Interests", "text": "Backend architecture, clean APIs, data modelling." },
+    { "label": "Learning now", "text": "Go, system design, AWS fundamentals." },
+    { "label": "Long-term goal", "text": "Design and ship reliable systems end to end." }
   ],
+
+  "terminal": [
+    { "cmd": "whoami", "out": "tasnia-sharin  ·  full-stack developer" },
+    { "cmd": "cat focus.txt", "out": "Go  ·  system design  ·  AWS fundamentals" },
+    { "cmd": "echo $LOCATION", "out": "Khulna, Bangladesh" }
+  ],
+
   "skills": {
-    "Frontend": [
-      "HTML",
-      "CSS",
-      "JavaScript",
-      "TypeScript",
-      "React",
-      "Next.js"
-    ],
-    "Backend": [
-      "Node.js",
-      "Express.js",
-      "Go"
-    ],
-    "Databases": [
-      "MongoDB",
-      "MySQL",
-      "PostgreSQL"
-    ],
-    "Tools & Infrastructure": [
-      "Git",
-      "GitHub",
-      "Docker",
-      "Nginx"
-    ]
+    "Frontend": ["HTML", "CSS", "JavaScript", "TypeScript", "React", "Next.js", "Tailwind CSS"],
+    "Backend": ["Node.js", "Express", "Go", "Prisma", "Socket.IO"],
+    "Databases": ["PostgreSQL", "MongoDB", "MySQL", "Redis"],
+    "DevOps & Infrastructure": ["Docker", "Docker Compose", "Nginx", "Vercel"],
+    "Tools": ["Git", "GitHub", "Postman", "Puppeteer"]
   },
-  "featured_repositories": [
+
+  "featured_projects": [
     {
-      "name": "Baper Bank",
-      "repo": "Baper_Bank_Normal_Js",
-      "description": "A JavaScript banking practice project."
-    }
-  ],
-  "social": [
-    {
-      "label": "GitHub",
-      "url": "https://github.com/Tasniasamia"
+      "repo": "ticket-booking-fullstack",
+      "name": "Ticket Booking",
+      "description": "Event ticketing platform with a Go (Echo) API and a Next.js frontend.",
+      "problem": "Brings event listings, bookings, payments and OTP login into one deployable stack.",
+      "stack": ["Go", "Next.js", "PostgreSQL", "Redis", "Stripe", "Docker"],
+      "demo": ""
     },
     {
-      "label": "LinkedIn",
-      "url": "https://www.linkedin.com/in/tasnia-sharin-413089246"
+      "repo": "healthCare-backend",
+      "name": "Healthcare API",
+      "description": "TypeScript and Express backend for a healthcare management system.",
+      "problem": "Covers authentication, payments, email, scheduled jobs and PDF generation.",
+      "stack": ["TypeScript", "Express", "Prisma", "PostgreSQL", "Stripe"],
+      "demo": ""
+    },
+    {
+      "repo": "Domain-Driven-Design-and-Migrations",
+      "name": "DDD & Migrations",
+      "description": "Go service organised by domain, with versioned SQL migrations.",
+      "problem": "Practice in keeping domain logic, ports and storage separate and the schema reproducible.",
+      "stack": ["Go", "PostgreSQL", "sqlx", "sql-migrate"],
+      "demo": ""
+    },
+    {
+      "repo": "video-calling-app",
+      "name": "Video Calling",
+      "description": "Browser video-calling app using WebRTC with Socket.IO signalling.",
+      "problem": "Connects two browsers peer to peer without installing anything.",
+      "stack": ["WebRTC", "Socket.IO", "Express", "JavaScript"],
+      "demo": ""
     }
   ],
-  "competitive_programming": {
-    "enabled": false,
-    "note": "Add verified competitive-programming handles and scores before enabling this section."
-  }
+
+  "journey": {
+    "now": ["Go backend development", "System design", "AWS fundamentals"],
+    "next": ["Build and ship practical SaaS products"],
+    "goal": "Grow into an engineer who designs, builds and runs reliable systems end to end.",
+    "principles": ["Curious by default", "Practical over flashy", "Reliable over rushed", "Learn in public"],
+    "milestones": [
+      { "text": "Go + Next.js + Redis stack in Docker Compose", "repo": "ticket-booking-fullstack" },
+      { "text": "Domain-split Go service with SQL migrations", "repo": "Domain-Driven-Design-and-Migrations" },
+      { "text": "Prisma + PostgreSQL healthcare backend", "repo": "healthCare-backend" }
+    ]
+  },
+
+  "links": [
+    { "label": "GitHub", "url": "https://github.com/Tasniasamia", "handle": "@Tasniasamia" },
+    { "label": "LinkedIn", "url": "https://www.linkedin.com/in/tasnia-sharin-413089246", "handle": "tasnia-sharin" }
+  ],
+
+  "_notes": "Add a portfolio site by appending {\"label\":\"Portfolio\",\"url\":\"https://...\",\"handle\":\"your-domain\"} to links. Add a live demo by filling a project's demo field. Texts above were drafted from your existing bio and repository contents; edit them freely."
 }

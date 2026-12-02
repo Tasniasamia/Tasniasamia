@@ -1,45 +1,55 @@
-name: Update animated profile
+name: Update profile
 
 on:
+  schedule:
+    - cron: "17 3 * * *" # daily, 03:17 UTC
+  workflow_dispatch:
   push:
     branches: [main]
     paths:
-      - "profile/**"
+      - "profile/config.json"
+      - "profile/render.py"
       - ".github/workflows/update-profile.yml"
-      - "README.md"
-  schedule:
-    - cron: "17 3 * * *"
-  workflow_dispatch:
 
+# Least privilege: the job only needs to commit regenerated files.
 permissions:
   contents: write
 
 concurrency:
-  group: profile-cards
-  cancel-in-progress: true
+  group: profile-render
+  cancel-in-progress: false
 
 jobs:
   render:
     runs-on: ubuntu-latest
+    timeout-minutes: 10
     steps:
-      - name: Checkout
-        uses: actions/checkout@v4
-      - name: Set up Python
-        uses: actions/setup-python@v5
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - name: Render profile cards
+
+      # The renderer is stdlib-only. If GitHub's API is down it keeps the cached
+      # data in profile/data/github.json instead of failing or inventing numbers.
+      - name: Render cards and README
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-        run: python profile/render.py
-      - name: Commit generated SVGs
+          # Optional: a read-only fine-grained PAT adds private-contribution counts.
+          PROFILE_TOKEN: ${{ secrets.PROFILE_TOKEN }}
+        run: python profile/render.py --check
+
+      # Commits made with GITHUB_TOKEN never trigger new workflow runs, and the push
+      # trigger above ignores generated files, so this cannot loop.
+      - name: Commit changes
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add profile/cards
+          git add README.md profile/cards profile/data
           if git diff --cached --quiet; then
-            echo "No card changes to commit."
+            echo "Nothing changed."
           else
-            git commit -m "chore: refresh generated profile cards"
+            git commit -m "chore: refresh profile [skip ci]"
+            git pull --rebase --autostash origin "${GITHUB_REF_NAME}"
             git push
           fi
