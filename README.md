@@ -21,7 +21,7 @@
 
 <img src="profile/cards/divider.svg" width="100%" alt="" role="presentation" />
 
-<img src="profile/cards/06-activity.svg" width="100%" alt="Recent public activity: Pushed 14 commits in Tasniasamia/Tasniasamia; Pushed 4 commits in Tasniasamia/ticket-booking-fullstack; Pushed 3 commits in Tasniasamia/ticket-booking-fullstack; Pushed 2 commits in Tasniasamia/ticket-booking-fullstack; Pushed 3 commits in Tasniasamia/ticket-booking-fullstack; Pushed 2 commits in Tasniasamia/ticket-booking-fullstack" />
+<img src="profile/cards/06-activity.svg" width="100%" alt="Recent public activity: Pushed 3 commits in Tasniasamia/Tasniasamia; Pushed 12 commits in Tasniasamia/Tasniasamia; Created branch in Tasniasamia/Tasniasamia; Pushed 14 commits in Tasniasamia/Tasniasamia; Pushed 4 commits in Tasniasamia/ticket-booking-fullstack; Pushed 3 commits in Tasniasamia/ticket-booking-fullstack" />
 
 <img src="profile/cards/divider.svg" width="100%" alt="" role="presentation" />
 
