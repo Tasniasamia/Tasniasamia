@@ -1,16 +1,16 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 176" width="860" height="176" role="img" aria-labelledby="t d"><title id="t">Connect with me</title><desc id="d">Links to GitHub, LinkedIn and other professional profiles.</desc>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 202" width="860" height="202" role="img" aria-labelledby="t d"><title id="t">Connect with me</title><desc id="d">Links to GitHub, LinkedIn and other professional profiles.</desc>
 <defs>
 <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#060a16"/><stop offset=".55" stop-color="#0b1330"/><stop offset="1" stop-color="#0a0f26"/></linearGradient>
 <linearGradient id="ac" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#22d3ee"/><stop offset=".38" stop-color="#3b82f6"/><stop offset=".7" stop-color="#8b5cf6"/><stop offset="1" stop-color="#f472b6"/></linearGradient>
 <linearGradient id="pg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".11"/><stop offset="1" stop-color="#fff" stop-opacity=".02"/></linearGradient>
-<filter id="ds" x="-10%" y="-10%" width="120%" height="135%"><feDropShadow dx="0" dy="7" stdDeviation="7" flood-color="#000" flood-opacity=".55"/></filter>
-<linearGradient id="edge" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#22d3ee" stop-opacity=".55"/><stop offset=".5" stop-color="#334155" stop-opacity=".5"/><stop offset="1" stop-color="#8b5cf6" stop-opacity=".6"/></linearGradient>
-<linearGradient id="sheen" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".5" stop-color="#fff" stop-opacity=".07"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
+<linearGradient id="slab" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5b3fd0"/><stop offset="1" stop-color="#140e3c"/></linearGradient>
+<linearGradient id="edge" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#22d3ee" stop-opacity=".7"/><stop offset=".5" stop-color="#475569" stop-opacity=".55"/><stop offset="1" stop-color="#8b5cf6" stop-opacity=".8"/></linearGradient>
+<radialGradient id="o1"><stop offset="0" stop-color="#8b5cf6" stop-opacity=".5"/><stop offset="1" stop-color="#8b5cf6" stop-opacity="0"/></radialGradient>
+<radialGradient id="o2"><stop offset="0" stop-color="#3b82f6" stop-opacity=".42"/><stop offset="1" stop-color="#3b82f6" stop-opacity="0"/></radialGradient>
+<radialGradient id="o3"><stop offset="0" stop-color="#22d3ee" stop-opacity=".25"/><stop offset="1" stop-color="#22d3ee" stop-opacity="0"/></radialGradient>
 <pattern id="gr" width="28" height="28" patternUnits="userSpaceOnUse"><path d="M28 0H0V28" fill="none" stroke="#64748b" stroke-opacity=".16"/></pattern>
 <radialGradient id="fade" cx=".5" cy=".45" r=".75"><stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="#000"/></radialGradient>
 <mask id="gm"><rect width="860" height="176" fill="url(#fade)"/></mask>
-<filter id="bl" x="-60%" y="-60%" width="220%" height="220%"><feGaussianBlur stdDeviation="42"/></filter>
-<filter id="sm" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="3"/></filter>
 <clipPath id="card"><rect width="860" height="176" rx="22"/></clipPath>
 </defs>
 <style>
@@ -28,35 +28,41 @@
 @keyframes spin{to{transform:rotate(360deg)}}
 @keyframes pulse{0%{transform:scale(.6);opacity:.7}100%{transform:scale(2.6);opacity:0}}
 @keyframes blink{0%,49%{opacity:1}50%,100%{opacity:0}}
-@keyframes rise{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+@keyframes rise{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
 @keyframes grow{from{transform:scaleX(0)}to{transform:scaleX(1)}}
 @keyframes sweep{0%{transform:translateX(-300px)}100%{transform:translateX(1200px)}}
-@keyframes glow{0%,100%{opacity:.15}50%{opacity:.65}}
-@keyframes drop{0%{transform:translateY(-80px);opacity:0}4%{opacity:1}10%{transform:translateY(0)}88%{transform:translateY(0);opacity:1}96%{opacity:0;transform:translateY(0)}100%{opacity:0;transform:translateY(-80px)}}
+@keyframes glow{0%,100%{opacity:.2}50%{opacity:1}}
+@keyframes drop{0%{transform:translateY(-70px);opacity:0}100%{transform:translateY(0);opacity:1}}
+@keyframes trace{to{stroke-dashoffset:-100}}
 @keyframes wave{to{transform:translateX(-860px)}}
 .drift{animation:drift 16s ease-in-out infinite alternate}
 .drift2{animation:drift2 19s ease-in-out infinite alternate}
 .bob{animation:bob 6s ease-in-out infinite}
 .pulse{transform-box:fill-box;transform-origin:center;animation:pulse 2.2s ease-out infinite}
 .blink{animation:blink 1.05s steps(1) infinite}
-.rise{animation:rise .7s ease-out both}
+.rise{animation:rise .4s ease-out both}
 .grow{transform-origin:0 0;animation:grow 1.2s cubic-bezier(.2,.8,.2,1) both}
 .sweep{animation:sweep 7s linear infinite}
 .glow{animation:glow 3.2s ease-in-out infinite}
-.blk{animation:drop 14s cubic-bezier(.22,.9,.3,1) infinite both}
+.blk{animation:drop .9s cubic-bezier(.22,.9,.3,1) both}
+.trace{animation:trace 9s linear infinite}
 .wv1{animation:wave 14s linear infinite}.wv2{animation:wave 22s linear infinite}.wv3{animation:wave 34s linear infinite}
 @media (prefers-reduced-motion:reduce){
  *{animation:none!important}
  .anim{display:none}.static{display:block}
 }
 </style>
+<g transform="translate(0 0)">
+<rect x="4" y="9" width="852" height="176" rx="22" fill="url(#slab)"/>
 <g clip-path="url(#card)">
 <rect width="860" height="176" fill="url(#bg)"/>
-<g filter="url(#bl)" opacity=".36"><circle class="drift" cx="705" cy="44" r="110" fill="#8b5cf6"/><circle class="drift2" cx="103" cy="158" r="120" fill="#3b82f6"/><circle class="drift" cx="447" cy="176" r="80" fill="#22d3ee" opacity=".6"/></g>
+<circle cx="722" cy="35" r="210" fill="url(#o1)"/><circle cx="69" cy="167" r="230" fill="url(#o2)"/><circle cx="473" cy="185" r="170" fill="url(#o3)"/>
 <rect width="860" height="176" fill="url(#gr)" mask="url(#gm)"/>
-<rect class="sweep" x="0" y="0" width="260" height="176" fill="url(#sheen)" transform="skewX(-18)"/>
 <rect width="860" height="3" fill="url(#ac)"/>
-<text x="36" y="50" class="eb" >08 / CONNECT</text><text x="34" y="104" font-family="-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-weight="800" font-size="40" fill="url(#ac)">Let's build something useful.</text><text x="36" y="140" class="p" >Happy to talk about web development, backend systems and Go.</text><g class="bob" style="animation-delay:0s"><g filter="url(#ds)"><polygon points="780.0,48.0 799.1,59.0 780.0,70.0 760.9,59.0" fill="#67e8f9"/><polygon points="760.9,59.0 780.0,70.0 780.0,92.0 760.9,81.0" fill="#0e9fc0"/><polygon points="799.1,59.0 780.0,70.0 780.0,92.0 799.1,81.0" fill="#0b6f93"/><polyline points="760.9,59.0 780.0,48.0 799.1,59.0" fill="none" stroke="#fff" stroke-opacity=".5" stroke-width="1"/></g></g><g class="bob" style="animation-delay:-2s"><g filter="url(#ds)"><polygon points="822.0,108.0 835.9,116.0 822.0,124.0 808.1,116.0" fill="#f9a8d4"/><polygon points="808.1,116.0 822.0,124.0 822.0,140.0 808.1,132.0" fill="#d9468f"/><polygon points="835.9,116.0 822.0,124.0 822.0,140.0 835.9,132.0" fill="#97266a"/><polyline points="808.1,116.0 822.0,108.0 835.9,116.0" fill="none" stroke="#fff" stroke-opacity=".5" stroke-width="1"/></g></g><g class="bob" style="animation-delay:-1s"><g filter="url(#ds)"><polygon points="726.0,117.0 737.3,123.5 726.0,130.0 714.7,123.5" fill="#c4b5fd"/><polygon points="714.7,123.5 726.0,130.0 726.0,143.0 714.7,136.5" fill="#7c4ddb"/><polygon points="737.3,123.5 726.0,130.0 726.0,143.0 737.3,136.5" fill="#4c2a9c"/><polyline points="714.7,123.5 726.0,117.0 737.3,123.5" fill="none" stroke="#fff" stroke-opacity=".5" stroke-width="1"/></g></g>
+<text x="36" y="50" class="eb" >08 / CONNECT</text><text x="34" y="104" font-family="-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-weight="800" font-size="40" fill="url(#ac)">Let's build something useful.</text><text x="36" y="140" class="p" >Happy to talk about web development, backend systems and Go.</text><g class="bob" style="animation-delay:0s"><g><polygon points="780.0,48.0 799.1,59.0 780.0,70.0 760.9,59.0" fill="#67e8f9"/><polygon points="760.9,59.0 780.0,70.0 780.0,92.0 760.9,81.0" fill="#0e9fc0"/><polygon points="799.1,59.0 780.0,70.0 780.0,92.0 799.1,81.0" fill="#0b6f93"/><polyline points="760.9,59.0 780.0,48.0 799.1,59.0" fill="none" stroke="#fff" stroke-opacity=".5" stroke-width="1"/></g></g><g class="bob" style="animation-delay:-2s"><g><polygon points="822.0,108.0 835.9,116.0 822.0,124.0 808.1,116.0" fill="#f9a8d4"/><polygon points="808.1,116.0 822.0,124.0 822.0,140.0 808.1,132.0" fill="#d9468f"/><polygon points="835.9,116.0 822.0,124.0 822.0,140.0 835.9,132.0" fill="#97266a"/><polyline points="808.1,116.0 822.0,108.0 835.9,116.0" fill="none" stroke="#fff" stroke-opacity=".5" stroke-width="1"/></g></g><g class="bob" style="animation-delay:-1s"><g><polygon points="726.0,117.0 737.3,123.5 726.0,130.0 714.7,123.5" fill="#c4b5fd"/><polygon points="714.7,123.5 726.0,130.0 726.0,143.0 714.7,136.5" fill="#7c4ddb"/><polygon points="737.3,123.5 726.0,130.0 726.0,143.0 737.3,136.5" fill="#4c2a9c"/><polyline points="714.7,123.5 726.0,117.0 737.3,123.5" fill="none" stroke="#fff" stroke-opacity=".5" stroke-width="1"/></g></g>
 </g>
-<rect x=".5" y=".5" width="859" height="175" rx="22" fill="none" stroke="url(#edge)"/>
+<rect x=".8" y=".8" width="858.4" height="174.4" rx="21.4" fill="none" stroke="url(#edge)" stroke-width="1.6"/>
+<rect x="3.2" y="3.2" width="853.6" height="169.6" rx="19" fill="none" stroke="#fff" stroke-opacity=".07"/>
+<rect class="trace" x=".8" y=".8" width="858.4" height="174.4" rx="21.4" pathLength="100" fill="none" stroke="url(#ac)" stroke-width="2.6" stroke-linecap="round" stroke-dasharray="14 86"/>
+</g>
 </svg>

@@ -64,22 +64,24 @@ BASE_CSS = """
 @keyframes spin{to{transform:rotate(360deg)}}
 @keyframes pulse{0%{transform:scale(.6);opacity:.7}100%{transform:scale(2.6);opacity:0}}
 @keyframes blink{0%,49%{opacity:1}50%,100%{opacity:0}}
-@keyframes rise{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+@keyframes rise{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
 @keyframes grow{from{transform:scaleX(0)}to{transform:scaleX(1)}}
 @keyframes sweep{0%{transform:translateX(-300px)}100%{transform:translateX(1200px)}}
-@keyframes glow{0%,100%{opacity:.15}50%{opacity:.65}}
-@keyframes drop{0%{transform:translateY(-80px);opacity:0}4%{opacity:1}10%{transform:translateY(0)}88%{transform:translateY(0);opacity:1}96%{opacity:0;transform:translateY(0)}100%{opacity:0;transform:translateY(-80px)}}
+@keyframes glow{0%,100%{opacity:.2}50%{opacity:1}}
+@keyframes drop{0%{transform:translateY(-70px);opacity:0}100%{transform:translateY(0);opacity:1}}
+@keyframes trace{to{stroke-dashoffset:-100}}
 @keyframes wave{to{transform:translateX(-860px)}}
 .drift{animation:drift 16s ease-in-out infinite alternate}
 .drift2{animation:drift2 19s ease-in-out infinite alternate}
 .bob{animation:bob 6s ease-in-out infinite}
 .pulse{transform-box:fill-box;transform-origin:center;animation:pulse 2.2s ease-out infinite}
 .blink{animation:blink 1.05s steps(1) infinite}
-.rise{animation:rise .7s ease-out both}
+.rise{animation:rise .4s ease-out both}
 .grow{transform-origin:0 0;animation:grow 1.2s cubic-bezier(.2,.8,.2,1) both}
 .sweep{animation:sweep 7s linear infinite}
 .glow{animation:glow 3.2s ease-in-out infinite}
-.blk{animation:drop 14s cubic-bezier(.22,.9,.3,1) infinite both}
+.blk{animation:drop .9s cubic-bezier(.22,.9,.3,1) both}
+.trace{animation:trace 9s linear infinite}
 .wv1{animation:wave 14s linear infinite}.wv2{animation:wave 22s linear infinite}.wv3{animation:wave 34s linear infinite}
 @media (prefers-reduced-motion:reduce){
  *{animation:none!important}
@@ -127,35 +129,47 @@ def fmt_int(n) -> str:
     return f"{int(n):,}"
 
 
-def frame(title: str, desc: str, h: int, body: str, css: str = "", w: int = W, orbs: bool = True) -> str:
+GAP = 26  # transparent space baked below every card so spacing is identical everywhere
+
+
+def frame(title: str, desc: str, h: int, body: str, css: str = "", w: int = W, orbs: bool = True, mx: int = 0, animate: bool = False) -> str:
+    """Card with a 3D slab edge, animated border trace and cheap (filter-free) glows."""
+    TW, TH = w + 2 * mx, h + GAP
     orb = ""
     if orbs:
-        orb = f"""<g filter="url(#bl)" opacity=".36"><circle class="drift" cx="{w*0.82:.0f}" cy="{h*0.25:.0f}" r="110" fill="{VIOLET}"/><circle class="drift2" cx="{w*0.12:.0f}" cy="{h*0.9:.0f}" r="120" fill="{BLUE}"/><circle class="drift" cx="{w*0.52:.0f}" cy="{h*1.0:.0f}" r="80" fill="{CYAN}" opacity=".6"/></g>"""
-    return f"""<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {w} {h}" width="{w}" height="{h}" role="img" aria-labelledby="t d"><title id="t">{esc(title)}</title><desc id="d">{esc(desc)}</desc>
+        c1, c2 = (' class="drift"', ' class="drift2"') if animate else ("", "")
+        orb = (f'<circle{c1} cx="{w*.84:.0f}" cy="{h*.2:.0f}" r="210" fill="url(#o1)"/>'
+               f'<circle{c2} cx="{w*.08:.0f}" cy="{h*.95:.0f}" r="230" fill="url(#o2)"/>'
+               f'<circle cx="{w*.55:.0f}" cy="{h*1.05:.0f}" r="170" fill="url(#o3)"/>')
+    return f"""<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {TW} {TH}" width="{TW}" height="{TH}" role="img" aria-labelledby="t d"><title id="t">{esc(title)}</title><desc id="d">{esc(desc)}</desc>
 <defs>
 <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#060a16"/><stop offset=".55" stop-color="#0b1330"/><stop offset="1" stop-color="#0a0f26"/></linearGradient>
 <linearGradient id="ac" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="{CYAN}"/><stop offset=".38" stop-color="{BLUE}"/><stop offset=".7" stop-color="{VIOLET}"/><stop offset="1" stop-color="#f472b6"/></linearGradient>
 <linearGradient id="pg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".11"/><stop offset="1" stop-color="#fff" stop-opacity=".02"/></linearGradient>
-<filter id="ds" x="-10%" y="-10%" width="120%" height="135%"><feDropShadow dx="0" dy="7" stdDeviation="7" flood-color="#000" flood-opacity=".55"/></filter>
-<linearGradient id="edge" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="{CYAN}" stop-opacity=".55"/><stop offset=".5" stop-color="#334155" stop-opacity=".5"/><stop offset="1" stop-color="{VIOLET}" stop-opacity=".6"/></linearGradient>
-<linearGradient id="sheen" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".5" stop-color="#fff" stop-opacity=".07"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
+<linearGradient id="slab" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5b3fd0"/><stop offset="1" stop-color="#140e3c"/></linearGradient>
+<linearGradient id="edge" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="{CYAN}" stop-opacity=".7"/><stop offset=".5" stop-color="#475569" stop-opacity=".55"/><stop offset="1" stop-color="{VIOLET}" stop-opacity=".8"/></linearGradient>
+<radialGradient id="o1"><stop offset="0" stop-color="{VIOLET}" stop-opacity=".5"/><stop offset="1" stop-color="{VIOLET}" stop-opacity="0"/></radialGradient>
+<radialGradient id="o2"><stop offset="0" stop-color="{BLUE}" stop-opacity=".42"/><stop offset="1" stop-color="{BLUE}" stop-opacity="0"/></radialGradient>
+<radialGradient id="o3"><stop offset="0" stop-color="{CYAN}" stop-opacity=".25"/><stop offset="1" stop-color="{CYAN}" stop-opacity="0"/></radialGradient>
 <pattern id="gr" width="28" height="28" patternUnits="userSpaceOnUse"><path d="M28 0H0V28" fill="none" stroke="#64748b" stroke-opacity=".16"/></pattern>
 <radialGradient id="fade" cx=".5" cy=".45" r=".75"><stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="#000"/></radialGradient>
 <mask id="gm"><rect width="{w}" height="{h}" fill="url(#fade)"/></mask>
-<filter id="bl" x="-60%" y="-60%" width="220%" height="220%"><feGaussianBlur stdDeviation="42"/></filter>
-<filter id="sm" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="3"/></filter>
 <clipPath id="card"><rect width="{w}" height="{h}" rx="22"/></clipPath>
 </defs>
 <style>{BASE_CSS}{css}</style>
+<g transform="translate({mx} 0)">
+<rect x="4" y="9" width="{w-8}" height="{h}" rx="22" fill="url(#slab)"/>
 <g clip-path="url(#card)">
 <rect width="{w}" height="{h}" fill="url(#bg)"/>
 {orb}
 <rect width="{w}" height="{h}" fill="url(#gr)" mask="url(#gm)"/>
-<rect class="sweep" x="0" y="0" width="260" height="{h}" fill="url(#sheen)" transform="skewX(-18)"/>
 <rect width="{w}" height="3" fill="url(#ac)"/>
 {body}
 </g>
-<rect x=".5" y=".5" width="{w-1}" height="{h-1}" rx="22" fill="none" stroke="url(#edge)"/>
+<rect x=".8" y=".8" width="{w-1.6}" height="{h-1.6}" rx="21.4" fill="none" stroke="url(#edge)" stroke-width="1.6"/>
+<rect x="3.2" y="3.2" width="{w-6.4}" height="{h-6.4}" rx="19" fill="none" stroke="#fff" stroke-opacity=".07"/>
+<rect class="trace" x=".8" y=".8" width="{w-1.6}" height="{h-1.6}" rx="21.4" pathLength="100" fill="none" stroke="url(#ac)" stroke-width="2.6" stroke-linecap="round" stroke-dasharray="14 86"/>
+</g>
 </svg>
 """
 
@@ -165,16 +179,16 @@ def head(num: str, label: str, title: str, y0: int = 46) -> str:
 
 
 def panel(x, y, w, h, r=16, fill=".045", stroke="#94a3b8", so=".2") -> str:
-    """Glass panel with depth: gradient face, drop shadow, top highlight."""
-    return (f'<g filter="url(#ds)"><rect x="{x}" y="{y}" width="{w}" height="{h}" rx="{r}" fill="url(#pg)" stroke="{stroke}" stroke-opacity="{so}"/></g>'
-            f'<path d="M{x+r} {y+1.2}H{x+w-r}" stroke="#fff" stroke-opacity=".38" stroke-width="1.4" stroke-linecap="round"/>'
-            f'<rect x="{x+1}" y="{y+h-3}" width="{w-2}" height="2" rx="1" fill="#000" fill-opacity=".25"/>')
+    """Glass panel with depth: offset shadow slab, gradient face, top highlight."""
+    return (f'<rect x="{x}" y="{y+5}" width="{w}" height="{h}" rx="{r}" fill="#000" fill-opacity=".34"/>'
+            f'<rect x="{x}" y="{y}" width="{w}" height="{h}" rx="{r}" fill="url(#pg)" stroke="{stroke}" stroke-opacity="{so}"/>'
+            f'<path d="M{x+r} {y+1.2}H{x+w-r}" stroke="#fff" stroke-opacity=".38" stroke-width="1.4" stroke-linecap="round"/>')
 
 
 def cube(cx, cy, s, top, left, right, delay=0) -> str:
     k = s * 0.866
     pts = lambda *p: " ".join(f"{a:.1f},{b:.1f}" for a, b in p)
-    return (f'<g class="bob" style="animation-delay:{delay}s"><g filter="url(#ds)">'
+    return (f'<g class="bob" style="animation-delay:{delay}s"><g>'
             f'<polygon points="{pts((cx,cy-s),(cx+k,cy-s/2),(cx,cy),(cx-k,cy-s/2))}" fill="{top}"/>'
             f'<polygon points="{pts((cx-k,cy-s/2),(cx,cy),(cx,cy+s),(cx-k,cy+s/2))}" fill="{left}"/>'
             f'<polygon points="{pts((cx+k,cy-s/2),(cx,cy),(cx,cy+s),(cx+k,cy+s/2))}" fill="{right}"/>'
@@ -359,7 +373,7 @@ def get_data(cfg: dict, args) -> dict:
 # ----------------------------------------------------------------------------
 def card_hero(cfg: dict, data: dict) -> tuple[str, str]:
     h = 440
-    total = 18.0
+    total = 12.0
     rows = cfg["terminal"][:3]
     # terminal geometry
     tx, ty, tw_, th = 36, 282, 788, 40 + len(rows) * 30 + 14
@@ -368,13 +382,13 @@ def card_hero(cfg: dict, data: dict) -> tuple[str, str]:
     clips = ""
     for i, row in enumerate(rows):
         y = ty + 58 + i * 30
-        s0 = 1.0 + i * 3.7
+        s0 = 0.25 + i * 1.5
         cmd, out = row["cmd"], row["out"]
         cx, ox = tx + 52, tx + 52 + 17 * cw  # outputs share a column
-        cmd_d, out_d = max(0.5, len(cmd) * 0.07), max(0.6, len(out) * 0.04)
-        s_out = s0 + cmd_d + 0.35
+        cmd_d, out_d = max(0.3, len(cmd) * 0.04), max(0.4, len(out) * 0.02)
+        s_out = s0 + cmd_d + 0.12
         e_out = s_out + out_d
-        hold_end = total - 1.2
+        hold_end = total - 1.0
         # prompt
         anim += (f'<text x="{tx+24}" y="{y}" font-family="{MONO}" font-size="15" font-weight="700" fill="{CYAN}" opacity="0">$'
                  + smil("opacity", [(s0 - 0.05, 0), (s0, 1), (hold_end, 1), (hold_end + 0.2, 0)], total) + "</text>")
@@ -390,14 +404,14 @@ def card_hero(cfg: dict, data: dict) -> tuple[str, str]:
                        f'textLength="{wfull:.0f}" lengthAdjust="spacingAndGlyphs">{esc(txt)}</text>')
         static += f'<text x="{tx+24}" y="{y}" font-family="{MONO}" font-size="15" font-weight="700" fill="{CYAN}">$</text>'
         cursor_pts_x += [(s0, cx), (s0 + cmd_d, cx + len(cmd) * cw), (s0 + cmd_d + 0.01, ox), (e_out, ox + len(out) * cw)]
-        nxt = 1.0 + (i + 1) * 3.7 - 0.02 if i < len(rows) - 1 else hold_end + 0.2
+        nxt = 0.25 + (i + 1) * 1.5 - 0.02 if i < len(rows) - 1 else hold_end + 0.2
         cursor_pts_o += [(s0 - 0.02, 0), (s0, 1), (nxt, 1), (nxt + 0.01, 0)]
     cy = [ty + 58 + i * 30 - 15 for i in range(len(rows))]
     # cursor moves per row: build y animation
     y_pts = []
     for i in range(len(rows)):
-        s0 = 1.0 + i * 3.7
-        y_pts += [(s0 - 0.01, cy[i]), (s0 + 3.6, cy[i])]
+        s0 = 0.25 + i * 1.5
+        y_pts += [(s0 - 0.01, cy[i]), (s0 + 1.45, cy[i])]
     cursor = (f'<g class="anim"><g><rect y="{cy[0]}" width="9" height="19" rx="1.5" fill="{CYAN}" opacity="0">'
               + smil("x", cursor_pts_x, total) + smil("y", y_pts, total) + smil("opacity", cursor_pts_o, total)
               + "</rect></g></g>")
@@ -426,7 +440,7 @@ def card_hero(cfg: dict, data: dict) -> tuple[str, str]:
         + terminal
     )
     return "01-hero.svg", frame(f"{cfg['display_name']} – {cfg['headline']}",
-                                f"Animated profile header for {cfg['display_name']}, based in {cfg['location']}, with a terminal-style introduction.", h, body)
+                                f"Animated profile header for {cfg['display_name']}, based in {cfg['location']}, with a terminal-style introduction.", h, body, animate=True)
 
 
 def card_about(cfg: dict, data: dict) -> tuple[str, str]:
@@ -446,7 +460,7 @@ def card_about(cfg: dict, data: dict) -> tuple[str, str]:
     for i, t in enumerate(tiles):
         x, yy = gx0 + (i % 2) * (tw_ + 16), gy0 + (i // 2) * (th + 16)
         tl = wrap(t["text"], 14.5, tw_ - 84)
-        cells += (f'<g class="rise" style="animation-delay:{.15*i:.2f}s">' + panel(x, yy, tw_, th)
+        cells += (f'<g class="rise" style="animation-delay:{.06*i:.2f}s">' + panel(x, yy, tw_, th)
                   + f'<g transform="translate({x+38} {yy+th/2})">{icons[i % 4]}</g>'
                   + T(x + 72, yy + 30, t["label"].upper(), "eb", 'style="font-size:11px"')
                   + "".join(T(x + 72, yy + 54 + j * 19, ln, "k", 'style="font-weight:500;fill:#cbd5e1"') for j, ln in enumerate(tl[:2]))
@@ -467,7 +481,7 @@ def chips(items: list[str], x0: float, y0: float, maxx: float, delay0: float = 0
         if x + w > maxx:
             x, y = x0, y + 40
         c = SKILL_COLORS.get(name, FALLBACK_COLORS[i % len(FALLBACK_COLORS)])
-        svg += (f'<g class="rise" style="animation-delay:{delay0 + i*0.05:.2f}s">'
+        svg += (f'<g class="rise" style="animation-delay:{delay0 + i*0.02:.2f}s">'
                 f'<rect x="{x:.0f}" y="{y}" width="{w:.0f}" height="30" rx="15" fill="url(#pg)" stroke="{c}" stroke-opacity=".5"/><rect x="{x+3:.0f}" y="{y+2}" width="{w-6:.0f}" height="12" rx="6" fill="#fff" fill-opacity=".07"/><rect x="{x+8:.0f}" y="{y+28}" width="{w-16:.0f}" height="2" rx="1" fill="{c}" fill-opacity=".55"/>'
                 f'<circle cx="{x+16:.0f}" cy="{y+15}" r="4" fill="{c}"/>'
                 f'<text x="{x+28:.0f}" y="{y+20}" class="k">{esc(name)}</text></g>')
@@ -480,7 +494,7 @@ def card_stack(cfg: dict, data: dict) -> tuple[str, str]:
     body = head("02", "TECH STACK", "The tools I reach for")
     y = 112
     for gi, (cat, items) in enumerate(cfg["skills"].items()):
-        ch, bottom = chips(items, 250, y, 826, gi * 0.25)
+        ch, bottom = chips(items, 250, y, 826, gi * 0.07)
         rowh = bottom - y
         body += (f'<line x1="36" x2="824" y1="{y-16}" y2="{y-16}" stroke="#94a3b8" stroke-opacity=".14"/>'
                  + T(36, y + 12, cat, "k", 'style="font-size:16px;font-weight:700;fill:#f1f5f9"')
@@ -504,7 +518,7 @@ def card_stats(cfg: dict, data: dict) -> tuple[str, str]:
     gap, tilew = 14, (788 - 3 * 14) / 4
     body = head("03", "GITHUB STATS", "Real numbers, straight from GitHub")
     for i, (label, v) in enumerate(vals):
-        body += f'<g class="rise" style="animation-delay:{i*.12:.2f}s">{stat_tile(36 + i*(tilew+gap), 106, tilew, label, v)}</g>'
+        body += f'<g class="rise" style="animation-delay:{i*.05:.2f}s">{stat_tile(36 + i*(tilew+gap), 106, tilew, label, v)}</g>'
     langs = data.get("languages") or []
     body += panel(36, 226, 788, 176)
     body += T(58, 258, "MOST-USED LANGUAGES", "eb")
@@ -567,7 +581,7 @@ def card_contrib(cfg: dict, data: dict) -> tuple[str, str]:
     body += '<defs><rect id="sh" width="12" height="12" rx="3" y="1.5" fill="#000" fill-opacity=".45"/><g id="bv"><rect x="1" y="1" width="10" height="4" rx="2" fill="#fff" fill-opacity=".34"/><rect y="9" width="12" height="3" rx="1.5" fill="#000" fill-opacity=".22"/></g></defs>'
     x0, y0, pitch, size = 36, 148, 15, 12
     days = (cal or {}).get("days") or []
-    cells, months, glow = "", "", ""
+    cells, months, colmap = "", "", {}
     if days:
         first = dt.date.fromisoformat(days[0][0])
         off = (first.weekday() + 1) % 7  # Sunday = 0
@@ -581,14 +595,13 @@ def card_contrib(cfg: dict, data: dict) -> tuple[str, str]:
                 months += T(x, y0 - 10, date.strftime("%b"), "m", 'style="font-size:11px"')
                 last_m = date.month
             lv = level_for(n, mx)
-            tip = f"<title>{d}: {n} contribution{'s' if n != 1 else ''}</title>"
             if lv == 0:
-                cells += f'<rect x="{x}" y="{y}" width="{size}" height="{size}" rx="3" fill="{LEVELS[0]}" stroke="#fff" stroke-opacity=".04">{tip}</rect>'
+                cells += f'<rect x="{x}" y="{y}" width="{size}" height="{size}" rx="3" fill="{LEVELS[0]}"/>'
             else:
-                delay = col * 0.055 + (6 - row) * 0.045
-                halo = (f'<rect class="glow" x="{x-1}" y="{y-1}" width="{size+2}" height="{size+2}" rx="4" fill="{LEVELS[4]}" filter="url(#sm)" style="animation-delay:{(col%7)*.4:.1f}s"/>' if lv == 4 else "")
-                cells += (f'<g class="blk" style="animation-delay:{delay:.2f}s">{halo}<use href="#sh" x="{x}" y="{y}"/>'
-                          f'<rect x="{x}" y="{y}" width="{size}" height="{size}" rx="3" fill="{LEVELS[lv]}">{tip}</rect><use href="#bv" x="{x}" y="{y}"/></g>')
+                halo = (f'<rect class="glow" x="{x-1.5}" y="{y-1.5}" width="{size+3}" height="{size+3}" rx="4.5" fill="none" stroke="{LEVELS[4]}" stroke-width="1.4" style="animation-delay:{(col%7)*.4:.1f}s"/>' if lv == 4 else "")
+                colmap[col] = colmap.get(col, "") + (f'{halo}<use href="#sh" x="{x}" y="{y}"/><rect x="{x}" y="{y}" width="{size}" height="{size}" rx="3" fill="{LEVELS[lv]}"/><use href="#bv" x="{x}" y="{y}"/>')
+        for col, g in colmap.items():  # one animation per column, not per cell
+            cells += f'<g class="blk" style="animation-delay:{col*.03:.2f}s">{g}</g>'
         active = sum(1 for _, n in days if n)
         cur, longest = streaks(days)
         best = max(days, key=lambda d: d[1])
@@ -597,7 +610,7 @@ def card_contrib(cfg: dict, data: dict) -> tuple[str, str]:
     else:
         for col in range(53):
             for row in range(7):
-                cells += f'<rect x="{x0+col*pitch}" y="{y0+row*pitch}" width="{size}" height="{size}" rx="3" fill="{LEVELS[0]}" stroke="#fff" stroke-opacity=".04"/>'
+                cells += f'<rect x="{x0+col*pitch}" y="{y0+row*pitch}" width="{size}" height="{size}" rx="3" fill="{LEVELS[0]}"/>'
         body += T(36, 296, "Contribution data appears after the first successful workflow run. Nothing is estimated.", "s")
         stats = []
     # legend
@@ -649,7 +662,7 @@ def card_activity(cfg: dict, data: dict) -> tuple[str, str]:
             repo = e["repo"].split("/", 1)[-1]
             date = dt.date.fromisoformat(e["date"]).strftime("%b %d") if e.get("date") else ""
             detail = clip(e.get("detail", ""), 70)
-            body += (f'<g class="rise" style="animation-delay:{i*.12:.2f}s">{dot}'
+            body += (f'<g class="rise" style="animation-delay:{i*.05:.2f}s">{dot}'
                      + T(76, y - 2, e["title"], "k", 'style="font-size:16px;font-weight:700;fill:#f1f5f9"')
                      + T(310, y - 2, clip(repo, 38), "m", f'style="fill:{c}"')
                      + (T(76, y + 20, detail, "s") if detail else "")
@@ -706,18 +719,15 @@ def project_cards(cfg: dict, data: dict) -> list[tuple[str, str, dict]]:
         if p.get("demo"):
             body += T(w - pad - 60, y + 14, "live demo ↗", "m", 'text-anchor="end" style="font-size:12px;fill:#4ade80"')
         h = y + 36
-        out.append((f"project-{i+1}.svg", frame(p["name"], f"{p['name']}: {desc} {p.get('problem','')} Stack: {', '.join(p['stack'])}.", h, body, w=w, orbs=False), p))
-    # equalise heights so the grid lines up
-    hs = [int(s.split('viewBox="0 0 424 ')[1].split('"')[0]) for _, s, _ in out]
-    target = max(hs) if hs else 0
-    res = []
-    for (name, s, p), hh in zip(out, hs):
-        if hh != target:
-            s = s.replace(f'viewBox="0 0 424 {hh}"', f'viewBox="0 0 424 {target}"').replace(f'height="{hh}"', f'height="{target}"', 1)
-            s = s.replace(f'<rect width="424" height="{hh}"', f'<rect width="424" height="{target}"').replace(f'height="{hh-1}"', f'height="{target-1}"')
-            s = s.replace(f'<clipPath id="card"><rect width="424" height="{hh}"', f'<clipPath id="card"><rect width="424" height="{target}"')
-        res.append((name, s, p))
-    return res
+        out.append((f"project-{i+1}.svg", body, h, f"{p['name']}: {desc} {p.get('problem','')} Stack: {', '.join(p['stack'])}.", p))
+    target = max((o[2] for o in out), default=0)
+    return [(n, frame(p["name"], d, target, b, w=424, orbs=False, mx=8), p) for n, b, _, d, p in out]
+
+
+def card_projects_head(cfg: dict, data: dict) -> tuple[str, str]:
+    body = head("06", "PROJECTS", "Things I have built") + T(824, 84, "Open a card to see the repository", "m", 'text-anchor="end"')
+    body += cubes((790, 40, 13, "violet", 0), (826, 62, 9, "cyan", -2))
+    return "06-projects.svg", frame("Featured projects", "Heading for the featured projects section.", 104, body)
 
 
 def card_journey(cfg: dict, data: dict) -> tuple[str, str]:
@@ -725,7 +735,7 @@ def card_journey(cfg: dict, data: dict) -> tuple[str, str]:
     body = head("07", "JOURNEY", "Where I am, where I am heading")
     ly = 150
     body += f'<line x1="70" x2="790" y1="{ly}" y2="{ly}" stroke="url(#ac)" stroke-width="2" stroke-opacity=".55" stroke-dasharray="2 8"/>'
-    body += f'<circle r="5" cy="{ly}" fill="#fff" filter="url(#sm)" style="animation:sweep2 9s ease-in-out infinite"/><style>@keyframes sweep2{{0%{{transform:translateX(70px)}}100%{{transform:translateX(790px)}}}}</style>'
+    body += f'<circle r="5" cy="{ly}" fill="#fff" style="animation:sweep2 9s ease-in-out infinite"/><style>@keyframes sweep2{{0%{{transform:translateX(70px)}}100%{{transform:translateX(790px)}}}}</style>'
     cols = [("NOW", j["now"], "#4ade80", 36), ("NEXT", j["next"], CYAN, 312), ("LONG-TERM", [j["goal"]], PURPLE, 588)]
     maxy = 0
     for i, (lab, items, c, x) in enumerate(cols):
@@ -783,24 +793,15 @@ def link_button(link: dict, i: int) -> tuple[str, str]:
             + T(70, 31, link["label"], "k", 'style="font-size:17px;font-weight:700;fill:#f8fafc"')
             + T(70, 52, clip(handle, 24), "m", 'style="font-size:12.5px"')
             + f'<g transform="translate({w-40} {h/2-7})"><path d="M0 14L14 0M5 0h9v9" fill="none" stroke="{CYAN}" stroke-width="2" stroke-linecap="round"/></g>')
-    svg = f"""<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {w} {h}" width="{w}" height="{h}" role="img" aria-labelledby="t"><title id="t">{esc(link['label'])}: {esc(handle)}</title>
-<defs><linearGradient id="ac" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="{CYAN}"/><stop offset=".5" stop-color="{VIOLET}"/><stop offset="1" stop-color="{PURPLE}"/></linearGradient>
-<linearGradient id="sheen" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".07"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient></defs>
-<style>{BASE_CSS}</style>{body}</svg>
+    mx = 8
+    svg = f"""<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {w+2*mx} {h+20}" width="{w+2*mx}" height="{h+20}" role="img" aria-labelledby="t"><title id="t">{esc(link['label'])}: {esc(handle)}</title>
+<defs><linearGradient id="ac" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="{CYAN}"/><stop offset=".38" stop-color="{BLUE}"/><stop offset=".7" stop-color="{VIOLET}"/><stop offset="1" stop-color="#f472b6"/></linearGradient>
+<linearGradient id="sheen" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".09"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
+<linearGradient id="slab" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5b3fd0"/><stop offset="1" stop-color="#140e3c"/></linearGradient></defs>
+<style>{BASE_CSS}</style><g transform="translate({mx} 0)"><rect x="3" y="7" width="{w-6}" height="{h}" rx="18" fill="url(#slab)"/>{body}
+<rect class="trace" x="1" y="1" width="{w-2}" height="{h-2}" rx="18" pathLength="100" fill="none" stroke="#fff" stroke-opacity=".9" stroke-width="2" stroke-linecap="round" stroke-dasharray="12 88"/></g></svg>
 """
     return f"link-{i+1}-{link['label'].lower().replace(' ', '-')}.svg", svg
-
-
-def divider() -> tuple[str, str]:
-    body = (f'<line x1="40" x2="820" y1="14" y2="14" stroke="url(#ac)" stroke-opacity=".5"/>'
-            f'<rect x="-120" y="12" width="120" height="4" rx="2" fill="url(#ac)" class="sweep" style="animation-duration:6s" filter="url(#sm)"/>'
-            f'<rect x="{W/2-5}" y="9" width="10" height="10" rx="2" transform="rotate(45 {W/2} 14)" fill="#0b1330" stroke="{CYAN}"/>')
-    svg = f"""<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W} 28" width="{W}" height="28" role="presentation" aria-hidden="true"><defs>
-<linearGradient id="ac"><stop offset="0" stop-color="{CYAN}"/><stop offset="1" stop-color="{PURPLE}"/></linearGradient>
-<filter id="sm" x="-50%" y="-300%" width="200%" height="700%"><feGaussianBlur stdDeviation="2"/></filter></defs><style>{BASE_CSS}</style>
-<clipPath id="c"><rect x="40" width="780" height="28"/></clipPath><g clip-path="url(#c)">{body}</g></svg>
-"""
-    return "divider.svg", svg
 
 
 def footer(cfg: dict, data: dict) -> tuple[str, str]:
@@ -827,45 +828,40 @@ def footer(cfg: dict, data: dict) -> tuple[str, str]:
 def build_readme(cfg: dict, data: dict, projects, buttons) -> str:
     U = cfg["username"]
     base = "profile/cards"
+
     def img(name, alt, w="100%"):
         return f'<img src="{base}/{name}" width="{w}" alt="{esc(alt)}" />'
-    div = img("divider.svg", "", "100%").replace('alt=""', 'alt="" role="presentation"')
-    p = []
-    p.append("<!-- AUTO-GENERATED by profile/render.py from profile/config.json. Edit the config, not this file. -->")
-    p.append('<div align="center">\n')
-    p.append(img("01-hero.svg", f"{cfg['display_name']}: {cfg['headline']}. {cfg['tagline']} Based in {cfg['location']}."))
-    p.append(div)
-    p.append(img("02-about.svg", "About me: " + cfg["about"]))
-    p.append(div)
-    p.append(img("03-stack.svg", "Technology stack. " + " ".join(f"{k}: {', '.join(v)}." for k, v in cfg["skills"].items())))
-    p.append(div)
-    stats_alt = "GitHub statistics for " + U
+
+    def row(*items):
+        return '<p align="center">' + " ".join(items) + "</p>"
+
     u, cal = data.get("user"), data.get("calendar")
+    stats_alt = "GitHub statistics for " + U
     if u:
         stats_alt += f": {u['public_repos']} public repositories, {u['stars']} stars, {u['followers']} followers"
         if cal:
             stats_alt += f", {cal['total']} contributions in the last year"
-    p.append(img("04-stats.svg", stats_alt + "."))
-    p.append(img("05-contributions.svg", "Contribution calendar for the last year; each block is one day, brighter means more contributions."))
-    p.append(div)
     ev = data.get("events") or []
-    p.append(img("06-activity.svg", "Recent public activity: " + ("; ".join(f"{e['title']} in {e['repo']}" for e in ev) if ev else "updates daily.")))
-    p.append(div)
-    p.append('<h2 align="center">Featured projects</h2>')
-    pr_imgs = [f'<a href="https://github.com/{U}/{pj["repo"]}"><img src="{base}/{name}" width="49%" alt="{esc(pj["name"] + ": " + (pj.get("description") or "") + " " + pj.get("problem", ""))}" /></a>'
-               for name, _, pj in projects]
-    p.append("\n".join(pr_imgs))
+    p = ["<!-- AUTO-GENERATED by profile/render.py from profile/config.json. Edit the config, not this file. -->"]
+    p.append(row(img("01-hero.svg", f"{cfg['display_name']}: {cfg['headline']}. {cfg['tagline']} Based in {cfg['location']}.")))
+    p.append(row(img("02-about.svg", "About me: " + cfg["about"])))
+    p.append(row(img("03-stack.svg", "Technology stack. " + " ".join(f"{k}: {', '.join(v)}." for k, v in cfg["skills"].items()))))
+    p.append(row(img("04-stats.svg", stats_alt + ".")))
+    p.append(row(img("05-contributions.svg", "Contribution calendar for the last year; each block is one day, brighter means more contributions.")))
+    p.append(row(img("06-activity.svg", "Recent public activity: " + ("; ".join(f"{e['title']} in {e['repo']}" for e in merge_events(ev)) if ev else "updates daily."))))
+    p.append(row(img("06-projects.svg", "Featured projects")))
+    cards = [f'<a href="https://github.com/{U}/{pj["repo"]}"><img src="{base}/{name}" width="49%" alt="{esc(pj["name"] + ": " + (pj.get("description") or "") + " " + pj.get("problem", ""))}" /></a>'
+             for name, _, pj in projects]
+    for i in range(0, len(cards), 2):
+        p.append(row(*cards[i:i + 2]))
     links = " · ".join(
         f'<a href="https://github.com/{U}/{pj["repo"]}">{esc(pj["name"])}</a>' + (f' (<a href="{esc(pj["demo"])}">live demo</a>)' if pj.get("demo") else "")
         for _, _, pj in projects)
-    p.append(f"<sub>Source: {links}</sub>")
-    p.append(div)
-    p.append(img("07-journey.svg", "Developer journey. Now: " + ", ".join(cfg["journey"]["now"]) + ". Long-term: " + cfg["journey"]["goal"]))
-    p.append(div)
-    p.append(img("08-connect.svg", "Let's build something useful. Links below."))
-    p.append("\n".join(f'<a href="{esc(l["url"])}"><img src="{base}/{fn}" height="64" alt="{esc(l["label"])}: {esc(l.get("handle", l["url"]))}" /></a>' for fn, l in buttons))
-    p.append(img("09-footer.svg", "Footer wave animation"))
-    p.append("\n</div>")
+    p.append(f'<p align="center"><sub>Source: {links}</sub></p>')
+    p.append(row(img("07-journey.svg", "Developer journey. Now: " + ", ".join(cfg["journey"]["now"]) + ". Long-term: " + cfg["journey"]["goal"])))
+    p.append(row(img("08-connect.svg", "Let's build something useful. Links below.")))
+    p.append(row(*[f'<a href="{esc(l["url"])}"><img src="{base}/{fn}" width="268" alt="{esc(l["label"])}: {esc(l.get("handle", l["url"]))}" /></a>' for fn, l in buttons]))
+    p.append(row(img("09-footer.svg", "Footer wave animation")))
     return "\n\n".join(p) + "\n"
 
 
@@ -916,8 +912,8 @@ def main() -> int:
     data = get_data(cfg, args)
 
     files: list[tuple[str, str]] = [card_hero(cfg, data), card_about(cfg, data), card_stack(cfg, data), card_stats(cfg, data),
-                                    card_contrib(cfg, data), card_activity(cfg, data), card_journey(cfg, data), card_connect(cfg, data),
-                                    footer(cfg, data), divider()]
+                                    card_contrib(cfg, data), card_activity(cfg, data), card_projects_head(cfg, data), card_journey(cfg, data),
+                                    card_connect(cfg, data), footer(cfg, data)]
     projects = project_cards(cfg, data)
     files += [(n, s) for n, s, _ in projects]
     buttons = []
