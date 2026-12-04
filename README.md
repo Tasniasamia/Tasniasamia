@@ -6,7 +6,7 @@
 
 <p align="center"><img src="profile/cards/03-stack.svg" width="100%" alt="Technology stack. Frontend: HTML, CSS, JavaScript, TypeScript, React, Next.js, Tailwind CSS. Backend: Node.js, Express, Go, Prisma, Socket.IO. Databases: PostgreSQL, MongoDB, MySQL, Redis. DevOps &amp; Infrastructure: Docker, Docker Compose, Nginx, Render, Vercel. Tools: C++, Git, GitHub, Postman, Puppeteer." /></p>
 
-<p align="center"><img src="profile/cards/04-stats.svg" width="100%" alt="GitHub statistics for Tasniasamia: 255 public repositories, 1 stars, 3 followers, 710 contributions in the last year." /></p>
+<p align="center"><img src="profile/cards/04-stats.svg" width="100%" alt="GitHub statistics for Tasniasamia: 256 public repositories, 1 stars, 3 followers, 711 contributions in the last year." /></p>
 
 <p align="center"><img src="profile/cards/05-contributions.svg" width="100%" alt="Contribution calendar for the last year; each block is one day, brighter means more contributions." /></p>
 
