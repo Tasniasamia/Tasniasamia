@@ -10,7 +10,7 @@
 
 <p align="center"><img src="profile/cards/05-contributions.svg" width="100%" alt="Contribution calendar for the last year; each block is one day, brighter means more contributions." /></p>
 
-<p align="center"><img src="profile/cards/06-activity.svg" width="100%" alt="Recent public activity: Pushed 3 commits in Tasniasamia/Tasniasamia; Pushed 26 commits in Tasniasamia/Tasniasamia; Created branch in Tasniasamia/Tasniasamia; Pushed 4 commits in Tasniasamia/ticket-booking-fullstack; Pushed 3 commits in Tasniasamia/ticket-booking-fullstack" /></p>
+<p align="center"><img src="profile/cards/06-activity.svg" width="100%" alt="Recent public activity: Pushed 1 commit in Tasniasamia/Tasniasamia; Pushed 3 commits in Tasniasamia/Tasniasamia; Pushed 26 commits in Tasniasamia/Tasniasamia; Created branch in Tasniasamia/Tasniasamia; Pushed 4 commits in Tasniasamia/ticket-booking-fullstack" /></p>
 
 <p align="center"><img src="profile/cards/06-projects.svg" width="100%" alt="Featured projects" /></p>
 
