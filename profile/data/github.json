@@ -2,13 +2,13 @@
  "user": {
   "created": "2022-10-16",
   "followers": 3,
-  "public_repos": 256,
+  "public_repos": 257,
   "stars": 1
  },
  "languages": [
   [
    "TypeScript",
-   6813293
+   6924195
   ],
   [
    "HTML",
@@ -80,6 +80,12 @@
   ]
  ],
  "repos": {
+  "vestra-ecommerce-server": {
+   "stars": 0,
+   "language": "TypeScript",
+   "homepage": "",
+   "description": ""
+  },
   "Tasniasamia": {
    "stars": 0,
    "language": "Python",
@@ -1618,36 +1624,8 @@
   }
  },
  "calendar": {
-  "total": 711,
+  "total": 715,
   "days": [
-   [
-    "2025-11-30",
-    0
-   ],
-   [
-    "2025-12-01",
-    5
-   ],
-   [
-    "2025-12-02",
-    0
-   ],
-   [
-    "2025-12-03",
-    4
-   ],
-   [
-    "2025-12-04",
-    8
-   ],
-   [
-    "2025-12-05",
-    0
-   ],
-   [
-    "2025-12-06",
-    2
-   ],
    [
     "2025-12-07",
     15
@@ -3102,11 +3080,23 @@
    ],
    [
     "2026-12-05",
-    0
+    1
+   ],
+   [
+    "2026-12-06",
+    3
    ]
   ]
  },
  "events": [
+  {
+   "kind": "push",
+   "title": "Pushed 1 commit",
+   "detail": "to main",
+   "n": 1,
+   "repo": "Tasniasamia/vestra-ecommerce-server",
+   "date": "2026-12-06"
+  },
   {
    "kind": "push",
    "title": "Pushed 1 commit",
@@ -3145,15 +3135,7 @@
    "n": 14,
    "repo": "Tasniasamia/Tasniasamia",
    "date": "2026-12-01"
-  },
-  {
-   "kind": "push",
-   "title": "Pushed 4 commits",
-   "detail": "to main",
-   "n": 4,
-   "repo": "Tasniasamia/ticket-booking-fullstack",
-   "date": "2026-11-25"
   }
  ],
- "updated": "2026-12-05"
+ "updated": "2026-12-06"
 }
