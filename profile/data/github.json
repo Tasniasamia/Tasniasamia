@@ -2,13 +2,13 @@
  "user": {
   "created": "2022-10-16",
   "followers": 3,
-  "public_repos": 257,
+  "public_repos": 258,
   "stars": 1
  },
  "languages": [
   [
    "TypeScript",
-   8460137
+   9398246
   ],
   [
    "HTML",
@@ -16,15 +16,15 @@
   ],
   [
    "JavaScript",
-   4935901
+   4936366
   ],
   [
    "Go",
-   1270246
+   1883065
   ],
   [
    "CSS",
-   724945
+   733353
   ],
   [
    "Python",
@@ -48,7 +48,7 @@
   ],
   [
    "Dockerfile",
-   4163
+   6077
   ],
   [
    "Ruby",
@@ -80,6 +80,12 @@
   ]
  ],
  "repos": {
+  "ticket-booking-with-rag": {
+   "stars": 0,
+   "language": "TypeScript",
+   "homepage": "",
+   "description": ""
+  },
   "Tasniasamia": {
    "stars": 0,
    "language": "Python",
@@ -1624,7 +1630,7 @@
   }
  },
  "calendar": {
-  "total": 680,
+  "total": 683,
   "days": [
    [
     "2025-12-21",
@@ -3092,11 +3098,23 @@
    ],
    [
     "2026-12-22",
+    3
+   ],
+   [
+    "2026-12-23",
     0
    ]
   ]
  },
  "events": [
+  {
+   "kind": "push",
+   "title": "Pushed 1 commit",
+   "detail": "to main",
+   "n": 1,
+   "repo": "Tasniasamia/vestra-ecommerce-client",
+   "date": "2026-12-21"
+  },
   {
    "kind": "push",
    "title": "Pushed 1 commit",
@@ -3135,15 +3153,7 @@
    "detail": "main",
    "repo": "Tasniasamia/Tasniasamia",
    "date": "2026-12-01"
-  },
-  {
-   "kind": "push",
-   "title": "Pushed 14 commits",
-   "detail": "to main",
-   "n": 14,
-   "repo": "Tasniasamia/Tasniasamia",
-   "date": "2026-12-01"
   }
  ],
- "updated": "2026-12-22"
+ "updated": "2026-12-23"
 }
