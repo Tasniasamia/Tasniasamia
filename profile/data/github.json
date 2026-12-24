@@ -8,7 +8,7 @@
  "languages": [
   [
    "TypeScript",
-   9398246
+   10793089
   ],
   [
    "HTML",
@@ -80,7 +80,13 @@
   ]
  ],
  "repos": {
-  "ticket-booking-with-rag": {
+  "vestra-ecommerce-server": {
+   "stars": 0,
+   "language": "TypeScript",
+   "homepage": "",
+   "description": ""
+  },
+  "vestra-ecommerce-client": {
    "stars": 0,
    "language": "TypeScript",
    "homepage": "",
@@ -92,13 +98,7 @@
    "homepage": "",
    "description": ""
   },
-  "vestra-ecommerce-server": {
-   "stars": 0,
-   "language": "TypeScript",
-   "homepage": "",
-   "description": ""
-  },
-  "vestra-ecommerce-client": {
+  "ticket-booking-with-rag": {
    "stars": 0,
    "language": "TypeScript",
    "homepage": "",
@@ -1630,7 +1630,7 @@
   }
  },
  "calendar": {
-  "total": 683,
+  "total": 685,
   "days": [
    [
     "2025-12-21",
@@ -3102,11 +3102,31 @@
    ],
    [
     "2026-12-23",
+    2
+   ],
+   [
+    "2026-12-24",
     0
    ]
   ]
  },
  "events": [
+  {
+   "kind": "push",
+   "title": "Pushed 1 commit",
+   "detail": "to main",
+   "n": 1,
+   "repo": "Tasniasamia/vestra-ecommerce-client",
+   "date": "2026-12-23"
+  },
+  {
+   "kind": "push",
+   "title": "Pushed 1 commit",
+   "detail": "to main",
+   "n": 1,
+   "repo": "Tasniasamia/vestra-ecommerce-server",
+   "date": "2026-12-23"
+  },
   {
    "kind": "push",
    "title": "Pushed 1 commit",
@@ -3138,22 +3158,7 @@
    "n": 3,
    "repo": "Tasniasamia/Tasniasamia",
    "date": "2026-12-02"
-  },
-  {
-   "kind": "push",
-   "title": "Pushed 12 commits",
-   "detail": "to main",
-   "n": 12,
-   "repo": "Tasniasamia/Tasniasamia",
-   "date": "2026-12-01"
-  },
-  {
-   "kind": "create",
-   "title": "Created branch",
-   "detail": "main",
-   "repo": "Tasniasamia/Tasniasamia",
-   "date": "2026-12-01"
   }
  ],
- "updated": "2026-12-23"
+ "updated": "2026-12-24"
 }
