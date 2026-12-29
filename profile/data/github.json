@@ -8,7 +8,7 @@
  "languages": [
   [
    "TypeScript",
-   10894702
+   11344322
   ],
   [
    "HTML",
@@ -20,7 +20,7 @@
   ],
   [
    "Go",
-   1883065
+   1880709
   ],
   [
    "CSS",
@@ -80,6 +80,12 @@
   ]
  ],
  "repos": {
+  "ticket-booking-with-rag": {
+   "stars": 0,
+   "language": "TypeScript",
+   "homepage": "",
+   "description": ""
+  },
   "vestra-ecommerce-client": {
    "stars": 0,
    "language": "TypeScript",
@@ -95,12 +101,6 @@
   "Tasniasamia": {
    "stars": 0,
    "language": "Python",
-   "homepage": "",
-   "description": ""
-  },
-  "ticket-booking-with-rag": {
-   "stars": 0,
-   "language": "TypeScript",
    "homepage": "",
    "description": ""
   },
@@ -1630,7 +1630,7 @@
   }
  },
  "calendar": {
-  "total": 683,
+  "total": 689,
   "days": [
    [
     "2025-12-28",
@@ -3095,6 +3095,10 @@
    [
     "2026-12-28",
     2
+   ],
+   [
+    "2026-12-29",
+    6
    ]
   ]
  },
@@ -3148,5 +3152,5 @@
    "date": "2026-12-02"
   }
  ],
- "updated": "2026-12-28"
+ "updated": "2026-12-29"
 }
